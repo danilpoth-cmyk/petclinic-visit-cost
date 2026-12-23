@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'services')}">
+
+<body>
+
+  <h2 th:text="#{services}">Services</h2>
+
+  <table id="services" class="table table-striped">
+	<thead>
+	  <tr>
+		<th th:text="#{name}">Name</th>
+		<th th:text="#{price}">Price</th>
+		<th></th>
+	  </tr>
+	</thead>
+	<tbody>
+	  <tr th:each="service : ${services}">
+		<td th:text="${service.name}"></td>
+		<td th:text="${#numbers.formatDecimal(service.price, 1, 2)}"></td>
+		<td><a th:href="@{/services/{id}/edit(id=${service.id})}" th:text="#{edit}">Edit</a></td>
+	  </tr>
+	</tbody>
+  </table>
+
+  <a class="btn btn-primary" th:href="@{/services/new}" th:text="#{addService}">Add Service</a>
+
+</body>
+
+</html>

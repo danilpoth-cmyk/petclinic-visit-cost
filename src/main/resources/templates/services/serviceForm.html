@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'services')}">
+
+<body>
+
+  <h2 th:text="#{service}">Service</h2>
+
+  <form th:object="${serviceItem}" class="form-horizontal" method="post">
+	<div class="form-group has-feedback">
+	  <input th:replace="~{fragments/inputField :: input (#{name}, 'name', 'text')}" />
+	  <input th:replace="~{fragments/inputField :: input (#{price}, 'price', 'text')}" />
+	</div>
+	<button class="btn btn-primary" type="submit" th:text="#{save}">Save</button>
+  </form>
+
+</body>
+
+</html>
